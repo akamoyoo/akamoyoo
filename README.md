@@ -7,15 +7,15 @@ Most of what I build is systems code where performance and correctness both matt
 
 ## Projects
 
+- [**hotpath-cost**](https://github.com/akamoyoo/hotpath-cost) — an analysis tool for C++ hot paths. It
+  counts exactly what one call allocates, locks and executes, replays a library's git history and open
+  pull requests to find the commit that changed it, and matches a whole-program static analysis on LLVM IR
+  against what the tests actually run. Applied to 43 open-source libraries used in trading, messaging and
+  numerics.
 - [**tenon**](https://github.com/akamoyoo/tenon) — a small verified language for performance-critical
   computation kernels. A function that passes the check cannot fail at run time; the check's soundness is
   proved in Lean 4, programs compile to C, and proofs of the example kernels are one line each. Research
   prototype, with a list of what is not claimed.
-- [**hotpath-cost**](https://github.com/akamoyoo/hotpath-cost) — what a C++ hot path costs. A static
-  analyser on LLVM infers, without annotations, whether each function can allocate, lock or enter the
-  kernel; a replay counts the allocations and locks of one call exactly at every commit of a library's
-  history, bisects changes to the commit and the source line, and compares GCC and clang. Applied to
-  eighteen open-source low-latency libraries, with four cases and two upstream reports.
 - [**stillpath**](https://github.com/akamoyoo/stillpath) — a static checker for Rust hot paths: it checks
   that a function and everything it calls cannot allocate, panic or block, and reports a witness call
   chain and the assumptions behind each verdict. Research prototype, with an evaluation on six crates.
@@ -32,6 +32,17 @@ Most of what I build is systems code where performance and correctness both matt
   smaller than pco on the measured factor columns and three times faster to compress, half as fast to read.
 - [**talo**](https://github.com/akamoyoo/talo) — Jupyter-style resident Python sessions for the terminal and
   for coding agents.
+
+## Contributions
+
+Found with hotpath-cost, fixed upstream:
+
+- **[Liquibook](https://github.com/enewhuis/liquibook/pull/45)** (order book): an out-of-bounds write in
+  the depth book during ordinary order flow, reduced from a random order flow to a ten-order
+  reproduction, fixed with regression tests.
+- **[MPMCQueue](https://github.com/rigtorp/MPMCQueue/pull/58)** (lock-free queue): a 64-bit division done
+  twice per operation, which made the queue 1.7x slower with GCC than with clang; a four-line fix, faster
+  with both compilers.
 
 ## Research interests
 
